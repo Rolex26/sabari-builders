@@ -1,0 +1,89 @@
+/* ==========================================================================
+   SABARI BUILDERS — Architectural Design System Tokens
+   Direction: "Studio Sabari — Tactile Sandstone, Kiln Clay & Obsidian"
+   ========================================================================== */
+
+:root {
+  /* Architectural Palette */
+  --clr-bg: #F4EFE6;              /* Warm sunlit limestone */
+  --clr-bg-alt: #EAE2D3;          /* Travertine stone */
+  --clr-surface: #FBF8F3;         /* Elevated unbleached chalk */
+  --clr-dark: #11100F;            /* Deep warm basalt */
+  --clr-dark-elevated: #1A1816;   /* Charcoal concrete */
+
+  /* Terracotta & Aged Brass Accents */
+  --clr-accent: #B04422;          /* Kiln brick red-clay (WCAG AA >= 5.0:1 with white) */
+  --clr-accent-deep: #8C3114;
+  --clr-accent-tint: rgba(176, 68, 34, 0.1);
+  --clr-brass: #7D5718;           /* Dark brass for readable text on limestone */
+  --clr-brass-bright: #D6A75C;    /* Burnished brass for dark basalt surfaces */
+  --clr-brass-tint: rgba(214, 167, 92, 0.14);
+
+  /* Ink & Hairline Rules */
+  --clr-ink: #141210;
+  --clr-ink-secondary: #3A3530;
+  --clr-ink-muted: #5C544D;
+  --clr-ink-subtle: #6E655D;
+
+  --clr-ink-on-dark: #F4EFE6;
+  --clr-ink-on-dark-muted: #C2B9AE;
+  --clr-ink-on-dark-subtle: #9E958A;
+
+  --clr-rule: rgba(20, 18, 16, 0.14);
+  --clr-rule-strong: rgba(20, 18, 16, 0.28);
+  --clr-rule-dark: rgba(244, 239, 230, 0.14);
+  --clr-rule-dark-strong: rgba(244, 239, 230, 0.28);
+
+  /* Status Colors */
+  --clr-success: #165B33;
+  --clr-success-bg: #ECFDF3;
+  --clr-success-border: #A6F4C5;
+  --clr-error: #991B1B;
+  --clr-error-bg: #FEF2F2;
+  --clr-error-border: #FECACA;
+  --clr-whatsapp: #188B44;
+  --clr-whatsapp-deep: #126E35;
+
+  /* Editorial Typography */
+  --ff-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ff-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --fs-monument: clamp(3.15rem, 6.8vw, 6.1rem);
+  --fs-h1: clamp(2.35rem, 4.4vw, 3.85rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.65rem);
+  --fs-h3: clamp(1.25rem, 1.8vw, 1.55rem);
+  --fs-lead: clamp(1.02rem, 1.25vw, 1.18rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Architectural Proportions & Rhythm */
+  --container-max: 1320px;
+  --nav-height: 76px;
+  --sp-section: clamp(5rem, 9vw, 8.5rem);
+  --radius-sharp: 2px;
+  --radius-sm: 4px;
+  --radius-pill: 9999px;
+
+  /* Choreographed Easing Curves & 3D Depth */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --perspective-stage: 1200px;
+  --dur-fast: 220ms;
+  --dur-med: 480ms;
+  --dur-slow: 850ms;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-fab: 400;
+  --z-overlay: 900;
+  --z-nav: 1000;
+  --z-drawer: 1200;
+}

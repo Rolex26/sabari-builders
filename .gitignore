@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+*.local.*
+*.pem
+*.key
+
+# Node / Build
+node_modules/
+
+# Logs & Backups
+*.log
+*.bak
+*.zip

@@ -1,0 +1,437 @@
+/* ==========================================================================
+   SABARI BUILDERS — Base Reset, Editorial Typography & Motion Primitives
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 18px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.65;
+  color: var(--clr-ink);
+  background-color: var(--clr-bg);
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 3px;
+}
+
+.section--dark :focus-visible,
+.hero :focus-visible,
+.footer :focus-visible,
+.nav:not(.scrolled) :focus-visible {
+  outline-color: var(--clr-brass-bright);
+}
+
+/* Skip Navigation Link */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: calc(var(--z-drawer) + 10);
+  padding: 0.75rem 1.25rem;
+  background: var(--clr-dark);
+  color: var(--clr-ink-on-dark);
+  border: 1.5px solid var(--clr-brass-bright);
+  border-radius: var(--radius-sharp);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  transform: translateY(-220%);
+  transition: transform var(--dur-fast) var(--ease-architectural);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Structural Grid Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section {
+  padding-block: var(--sp-section);
+  position: relative;
+}
+
+.section--stone {
+  background-color: var(--clr-bg-alt);
+}
+
+.section--dark {
+  background-color: var(--clr-dark);
+  color: var(--clr-ink-on-dark);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Section Headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section--dark .eyebrow {
+  color: var(--clr-brass-bright);
+}
+
+.display-title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  color: var(--clr-ink);
+}
+
+.display-title em {
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  color: var(--clr-accent);
+}
+
+.section--dark .display-title {
+  color: var(--clr-ink-on-dark);
+}
+
+.section--dark .display-title em {
+  color: var(--clr-brass-bright);
+}
+
+.section-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--clr-rule);
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.section--dark .section-intro {
+  border-bottom-color: var(--clr-rule-dark);
+}
+
+.section-intro__copy {
+  font-size: var(--fs-lead);
+  color: var(--clr-ink-muted);
+  max-width: 48ch;
+}
+
+.section--dark .section-intro__copy {
+  color: var(--clr-ink-on-dark-muted);
+}
+
+/* Tactile Architectural Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-sharp);
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform 260ms var(--ease-architectural);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 260ms var(--ease-architectural);
+}
+
+.btn:hover svg.btn__arrow {
+  transform: translateX(4px);
+}
+
+.btn--primary {
+  background-color: var(--clr-accent);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover {
+  background-color: var(--clr-accent-deep);
+}
+
+.btn--ghost-light {
+  background-color: transparent;
+  color: var(--clr-ink-on-dark);
+  border: 1px solid var(--clr-rule-dark-strong);
+}
+
+.btn--ghost-light:hover {
+  background-color: rgba(244, 239, 230, 0.1);
+  border-color: var(--clr-ink-on-dark);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--clr-ink);
+  border: 1px solid var(--clr-rule-strong);
+}
+
+.btn--outline:hover {
+  background-color: var(--clr-dark);
+  border-color: var(--clr-dark);
+  color: var(--clr-ink-on-dark);
+}
+
+.btn--whatsapp {
+  background-color: var(--clr-whatsapp);
+  color: #FFFFFF;
+}
+
+.btn--whatsapp:hover {
+  background-color: var(--clr-whatsapp-deep);
+}
+
+.btn--sm {
+  min-height: 42px;
+  padding: 0.55rem 1.15rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   CHOREOGRAPHED MOTION PRIMITIVES & 3D DEPTH LAYER ENGINE
+   1. Masked Line Rise (.line-mask > .line-inner)
+   2. Architectural Image Curtain + Inner Scroll Parallax (.curtain-frame)
+   3. Drafting Hairline Draw (.draw-rule)
+   4. Scroll-Driven 3D Perspective Plane ([data-scroll-3d] / [data-tilt-3d])
+   5. Specular Surface Spotlight ([data-spotlight])
+   ========================================================================== */
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.js-enabled .line-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform var(--dur-slow) var(--ease-architectural);
+}
+
+.js-enabled .line-mask.is-visible .line-inner,
+.js-enabled .hero.is-ready .line-inner {
+  transform: translate3d(0, 0, 0);
+}
+
+.js-enabled .hero .line-mask:nth-child(2) .line-inner {
+  transition-delay: 120ms;
+}
+
+/* Drafting Hairline Rule */
+.js-enabled .draw-rule {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-architectural);
+}
+
+.js-enabled .draw-rule.is-visible,
+.js-enabled .hero.is-ready .draw-rule {
+  transform: scaleX(1);
+}
+
+/* Architectural Curtain + Continuous Scroll Parallax */
+.curtain-frame {
+  overflow: hidden;
+}
+
+.js-enabled .curtain-frame img {
+  clip-path: inset(6% 0 0 0);
+  opacity: 0.85;
+  transform: translate3d(0, var(--img-py, 0px), 0) scale(var(--img-scale, 1.14));
+  will-change: transform, clip-path;
+  transition:
+    clip-path 850ms var(--ease-curtain),
+    opacity 500ms ease;
+}
+
+.js-enabled .curtain-frame.is-visible img {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+/* Unified 3D Perspective Plane (combines scroll depth + mouse tilt seamlessly) */
+.plane-3d {
+  transform-style: preserve-3d;
+  transform:
+    perspective(var(--perspective-stage))
+    translate3d(0, calc(var(--scroll-ty, 0px) + var(--col-py, 0px)), 0)
+    rotateX(calc(var(--scroll-rx, 0deg) + var(--tilt-rx, 0deg)))
+    rotateY(var(--tilt-ry, 0deg))
+    scale(var(--scroll-sc, 1));
+  will-change: transform;
+}
+
+/* Surface Spotlight Sheen */
+[data-spotlight] {
+  position: relative;
+}
+
+[data-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(214, 167, 92, 0.14),
+    transparent 68%
+  );
+  transition: opacity 280ms ease;
+}
+
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+.js-enabled .reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 720ms var(--ease-architectural),
+    transform 720ms var(--ease-architectural);
+}
+
+.js-enabled .reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js-enabled .reveal-stagger-item:nth-child(2) { transition-delay: 70ms; }
+.js-enabled .reveal-stagger-item:nth-child(3) { transition-delay: 140ms; }
+.js-enabled .reveal-stagger-item:nth-child(4) { transition-delay: 210ms; }
+
+@media (max-width: 860px) {
+  .section-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-enabled .line-inner,
+  .js-enabled .draw-rule,
+  .js-enabled .curtain-frame img,
+  .js-enabled .plane-3d,
+  .js-enabled .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
